@@ -19,6 +19,7 @@ import {
   Users,
 } from 'lucide-react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
+import { TiltCard } from '../components/TiltCard';
 import { ChecklistItem, CycleRecord, PlanResponse } from '../types/event';
 import { downloadScheduleIcs } from '../utils/exportPlan';
 import { formatINR, formatINRPrecise } from '../utils/format';
@@ -249,7 +250,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
       {/* A. Event Overview Cards */}
       <section aria-label="Event overview metrics" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+        <TiltCard glowColor="rgba(139, 92, 246, 0.18)" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
             <Calendar className="h-4 w-4 text-violet-300" aria-hidden="true" />
             Date &amp; Time
@@ -258,9 +259,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <p className="text-xs text-slate-300">
             Starts {data.event_input.event_start_time} &middot; {data.event_input.event_duration_hours} hrs
           </p>
-        </div>
+        </TiltCard>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+        <TiltCard glowColor="rgba(59, 130, 246, 0.18)" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
             <Users className="h-4 w-4 text-blue-300" aria-hidden="true" />
             Guests &amp; Type
@@ -271,9 +272,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <p className="text-xs text-slate-300">
             {data.event_input.event_type} &middot; {data.event_input.event_location || 'Primary Venue'}
           </p>
-        </div>
+        </TiltCard>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+        <TiltCard glowColor="rgba(16, 185, 129, 0.18)" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
             <IndianRupee className="h-4 w-4 text-emerald-300" aria-hidden="true" />
             Budget Utilization
@@ -284,9 +285,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <p className="text-xs text-slate-300">
             of {formatINR(data.budget_summary.total_budget_inr)} ({data.budget_summary.utilization_percentage}%)
           </p>
-        </div>
+        </TiltCard>
 
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+        <TiltCard glowColor="rgba(245, 158, 11, 0.18)" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
             <ShieldCheck className="h-4 w-4 text-amber-300" aria-hidden="true" />
             Agent Audit Cycles
@@ -298,7 +299,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             {data.audit_summary.issues_corrected} corrected &middot; {data.audit_summary.unresolved_count}{' '}
             unresolved
           </p>
-        </div>
+        </TiltCard>
       </section>
 
       {/* B. Schedule & C. Budget Grid */}

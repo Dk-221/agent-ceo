@@ -11,6 +11,7 @@ import {
   Terminal,
   Zap,
 } from 'lucide-react';
+import { TiltCard } from '../components/TiltCard';
 import { ExecutionEvent, ExecutionMode, PlanResponse } from '../types/event';
 
 interface LiveAgentsPageProps {
@@ -286,7 +287,10 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
       {/* Three Individual Agent Cards */}
       <div className="grid gap-6 lg:grid-cols-3">
         {/* MASTERMIND */}
-        <div className="rounded-2xl border border-blue-500/30 bg-slate-900/75 p-6">
+        <TiltCard
+          glowColor="rgba(59, 130, 246, 0.22)"
+          className="rounded-2xl border border-blue-500/30 bg-slate-900/75 p-6"
+        >
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
@@ -333,10 +337,13 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
                 )}
             </div>
           </div>
-        </div>
+        </TiltCard>
 
         {/* WORKHORSE */}
-        <div className="rounded-2xl border border-violet-500/30 bg-slate-900/75 p-6">
+        <TiltCard
+          glowColor="rgba(139, 92, 246, 0.22)"
+          className="rounded-2xl border border-violet-500/30 bg-slate-900/75 p-6"
+        >
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300">
@@ -402,10 +409,13 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
               ))}
             </div>
           </div>
-        </div>
+        </TiltCard>
 
         {/* DEVIL'S ADVOCATE */}
-        <div className="rounded-2xl border border-amber-500/30 bg-slate-900/75 p-6">
+        <TiltCard
+          glowColor="rgba(245, 158, 11, 0.22)"
+          className="rounded-2xl border border-amber-500/30 bg-slate-900/75 p-6"
+        >
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-300">
@@ -459,7 +469,7 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
               )}
             </div>
           </div>
-        </div>
+        </TiltCard>
       </div>
 
       {/* Execution Timeline */}

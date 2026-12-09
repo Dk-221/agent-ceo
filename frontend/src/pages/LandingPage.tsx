@@ -15,6 +15,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { HealthConnectionState } from '../App';
+import { Hero3DOrb } from '../components/Hero3DOrb';
+import { TiltCard } from '../components/TiltCard';
 import { EventRequest, HealthStatus } from '../types/event';
 
 interface LandingPageProps {
@@ -36,15 +38,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 }) => {
   return (
     <div className="mx-auto max-w-7xl space-y-14 px-4 py-8 sm:px-6 lg:py-12">
-      {/* Hero 2-Column Showcase */}
-      <section className="relative overflow-hidden rounded-3xl border border-slate-800/90 bg-gradient-to-br from-[#0e1529] via-[#111933] to-[#1e1b4b]/70 p-6 shadow-2xl sm:p-10 lg:p-12">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-violet-600/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-12 h-72 w-72 rounded-full bg-blue-600/15 blur-3xl" />
+      {/* Hero 2-Column 3D Showcase */}
+      <section className="animate-fade-up relative overflow-hidden rounded-3xl border border-slate-800/90 bg-gradient-to-br from-[#0d1428] via-[#101834] to-[#1e1b4b]/80 p-6 shadow-2xl sm:p-10 lg:p-12">
+        <div className="bg-grid-3d pointer-events-none absolute inset-0 opacity-60" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-violet-600/25 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-12 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
 
         <div className="relative grid items-center gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-1 text-xs font-semibold text-violet-200">
+              <span className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/15 px-3.5 py-1 text-xs font-semibold text-violet-200 backdrop-blur-sm">
                 <Sparkles className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
                 Prompt Wars &times; Syntax Squad
               </span>
@@ -53,7 +56,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <span
                 role="status"
                 aria-live="polite"
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-sm ${
                   healthState === 'waking'
                     ? 'border-blue-500/30 bg-blue-500/10 text-blue-200'
                     : healthState === 'ready'
@@ -110,7 +113,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={onStartPlanning}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/30 transition hover:from-violet-500 hover:to-blue-500"
+                className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/35 transition hover:-translate-y-0.5 hover:from-violet-500 hover:to-blue-500"
               >
                 Start Planning
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -119,7 +122,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 onClick={onInstantDemo}
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-3.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
+                className="btn-shimmer inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-5 py-3.5 text-sm font-semibold text-emerald-200 transition hover:-translate-y-0.5 hover:bg-emerald-500/25"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
                 Run Instant Demo
@@ -138,7 +141,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     event_location: 'Main Seminar Hall',
                   })
                 }
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3.5 text-sm font-medium text-slate-200 transition hover:border-violet-500/60 hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-3.5 text-sm font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-violet-500/60 hover:bg-slate-800"
               >
                 <Zap className="h-4 w-4 text-amber-300" aria-hidden="true" />
                 ₹20k Workshop Preset
@@ -146,71 +149,49 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Visual Multi-Agent Control Room Preview */}
-          <div className="rounded-2xl border border-slate-700/70 bg-[#080d1c]/90 p-5 shadow-xl lg:col-span-5">
-            <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                Orchestration Loop Preview
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Max 3 Cycles
-              </span>
-            </div>
+          {/* Right Column: Interactive 3D Multi-Agent Neural Orbit + Metrics */}
+          <div className="lg:col-span-5">
+            <TiltCard
+              glowColor="rgba(99, 102, 241, 0.25)"
+              className="rounded-2xl border border-slate-700/80 bg-[#070c1b]/90 p-5 shadow-2xl backdrop-blur-md"
+            >
+              <div className="mb-2 flex items-center justify-between border-b border-slate-800 pb-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                  Interactive 3D Agent Core
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  Move Cursor to Orbit
+                </span>
+              </div>
 
-            <div className="space-y-3 text-xs">
-              <div className="flex items-start gap-3 rounded-xl border border-blue-500/30 bg-blue-950/20 p-3">
-                <BrainCircuit className="mt-0.5 h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-white">1. Mastermind Delegates</p>
-                  <p className="mt-0.5 text-slate-300">
-                    Sets INR budget ceiling, guest scaling &amp; zero-overlap rules.
-                  </p>
+              <Hero3DOrb />
+
+              <div className="mt-2 grid grid-cols-3 gap-2 border-t border-slate-800 pt-3 text-center">
+                <div className="rounded-lg bg-slate-900/90 p-2">
+                  <p className="text-sm font-extrabold text-emerald-300">25/25</p>
+                  <p className="text-[10px] text-slate-300">Demo Benchmark</p>
+                </div>
+                <div className="rounded-lg bg-slate-900/90 p-2">
+                  <p className="text-sm font-extrabold text-blue-300">0</p>
+                  <p className="text-[10px] text-slate-300">Budget Overruns</p>
+                </div>
+                <div className="rounded-lg bg-slate-900/90 p-2">
+                  <p className="text-sm font-extrabold text-violet-300">.ics + PDF</p>
+                  <p className="text-[10px] text-slate-300">Instant Export</p>
                 </div>
               </div>
-
-              <div className="flex items-start gap-3 rounded-xl border border-violet-500/30 bg-violet-950/20 p-3">
-                <ClipboardList className="mt-0.5 h-4 w-4 shrink-0 text-violet-300" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-white">2. Workhorse Executes</p>
-                  <p className="mt-0.5 text-slate-300">
-                    Generates Schedule, INR Budget + Contingency, and 3-Phase Checklist.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-950/20 p-3">
-                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-                <div>
-                  <p className="font-semibold text-white">3. Devil&apos;s Advocate + Python Checks</p>
-                  <p className="mt-0.5 text-slate-300">
-                    Catches ₹ overruns &amp; time conflicts; triggers Cycle 2 fix if needed.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-4 grid grid-cols-3 gap-2 border-t border-slate-800 pt-3 text-center">
-              <div className="rounded-lg bg-slate-900/90 p-2">
-                <p className="text-sm font-extrabold text-emerald-300">25/25</p>
-                <p className="text-[10px] text-slate-400">Demo Benchmark</p>
-              </div>
-              <div className="rounded-lg bg-slate-900/90 p-2">
-                <p className="text-sm font-extrabold text-blue-300">0</p>
-                <p className="text-[10px] text-slate-400">Budget Overruns</p>
-              </div>
-              <div className="rounded-lg bg-slate-900/90 p-2">
-                <p className="text-sm font-extrabold text-violet-300">.ics + PDF</p>
-                <p className="text-[10px] text-slate-400">Instant Export</p>
-              </div>
-            </div>
+            </TiltCard>
           </div>
         </div>
       </section>
 
       {/* Problem vs Solution */}
       <section className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-rose-500/25 bg-rose-950/15 p-6">
+        <TiltCard
+          glowColor="rgba(244, 63, 94, 0.16)"
+          className="rounded-2xl border border-rose-500/25 bg-rose-950/15 p-6"
+        >
           <div className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-rose-200">
             <AlertTriangle className="h-4 w-4 text-rose-300" aria-hidden="true" />
             Why Manual &amp; Single-AI Planning Fails
@@ -221,9 +202,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <li>&bull; Forgotten operational tasks (AV checks, vendor settlements, permits).</li>
             <li>&bull; Single LLM outputs rarely critique or correct their own math.</li>
           </ul>
-        </div>
+        </TiltCard>
 
-        <div className="rounded-2xl border border-emerald-500/25 bg-emerald-950/15 p-6">
+        <TiltCard
+          glowColor="rgba(16, 185, 129, 0.16)"
+          className="rounded-2xl border border-emerald-500/25 bg-emerald-950/15 p-6"
+        >
           <div className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-emerald-200">
             <CheckCircle2 className="h-4 w-4 text-emerald-300" aria-hidden="true" />
             The Agent CEO Advantage
@@ -234,10 +218,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <li>&bull; Unresolved issues after 3 cycles escalate transparently for human review.</li>
             <li>&bull; Instant dashboard with Donut charts, checklist, .ics calendar &amp; PDF export.</li>
           </ul>
-        </div>
+        </TiltCard>
       </section>
 
-      {/* Three Agent Introduction Cards */}
+      {/* Three Agent Introduction 3D Tilt Cards */}
       <section className="space-y-6">
         <div>
           <h2 className="text-2xl font-bold text-white">Meet the Three-Agent Executive Team</h2>
@@ -247,7 +231,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          <div className="rounded-2xl border border-blue-500/30 bg-slate-900/70 p-6 transition hover:border-blue-400/50">
+          <TiltCard
+            glowColor="rgba(59, 130, 246, 0.22)"
+            className="rounded-2xl border border-blue-500/30 bg-slate-900/75 p-6 transition hover:border-blue-400/60"
+          >
             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
               <BrainCircuit className="h-6 w-6" aria-hidden="true" />
             </div>
@@ -260,9 +247,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               objectives, assigns tasks to Workhorse, and translates audit feedback into exact
               revision directives.
             </p>
-          </div>
+          </TiltCard>
 
-          <div className="rounded-2xl border border-violet-500/30 bg-slate-900/70 p-6 transition hover:border-violet-400/50">
+          <TiltCard
+            glowColor="rgba(139, 92, 246, 0.22)"
+            className="rounded-2xl border border-violet-500/30 bg-slate-900/75 p-6 transition hover:border-violet-400/60"
+          >
             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300">
               <ClipboardList className="h-6 w-6" aria-hidden="true" />
             </div>
@@ -274,9 +264,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               Builds three structured deliverables: a non-overlapping chronological schedule, an
               INR budget allocation with contingency, and a 3-phase operational checklist.
             </p>
-          </div>
+          </TiltCard>
 
-          <div className="rounded-2xl border border-amber-500/30 bg-slate-900/70 p-6 transition hover:border-amber-400/50">
+          <TiltCard
+            glowColor="rgba(245, 158, 11, 0.22)"
+            className="rounded-2xl border border-amber-500/30 bg-slate-900/75 p-6 transition hover:border-amber-400/60"
+          >
             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/15 text-amber-300">
               <ShieldAlert className="h-6 w-6" aria-hidden="true" />
             </div>
@@ -288,7 +281,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               Combines deterministic Python validation with semantic risk auditing to detect budget
               overruns, schedule overlaps, missing tasks, and logistical blind spots.
             </p>
-          </div>
+          </TiltCard>
         </div>
       </section>
 
@@ -309,7 +302,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           ].map((item) => (
             <div
               key={item.step}
-              className="rounded-xl border border-slate-800 bg-[#0b1021] p-4"
+              className="rounded-xl border border-slate-800 bg-[#0b1021] p-4 transition hover:-translate-y-1 hover:border-violet-500/40"
             >
               <span className="text-xs font-semibold text-violet-300">{item.step}</span>
               <h4 className="mt-1 font-semibold text-white">{item.title}</h4>
