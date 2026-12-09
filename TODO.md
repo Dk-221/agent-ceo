@@ -2,10 +2,9 @@
 
 No GitHub repository URL, Render backend URL, or Vercel frontend URL was present in environment variables or config, so the following placeholders were intentionally preserved:
 
-1. **`README.md` (line 3)**: Replace `<OWNER>/<REPO>` in the GitHub Actions CI badge URL with your GitHub username and repository name after pushing.
+1. **GitHub Repository (`https://github.com/Dk-221/agent-ceo`)**: Added to `README.md` CI badge and `LINKEDIN_POST.md`.
 2. **`LINKEDIN_POST.md`**:
-   - Replace `<INSERT_GITHUB_REPO_URL>` with your public GitHub repository URL.
-   - Replace `<INSERT_LIVE_VERCEL_URL>` with your deployed Vercel frontend URL.
+   - Replace `<INSERT_LIVE_VERCEL_URL>` with your deployed Vercel frontend URL after Step 3.
 3. **`README.md` (Section 10 — Demo GIF)**: Record a short animated walkthrough (`screenshots/demo.gif`, kept well under repo size limits) and embed it in place of the demo GIF placeholder.
 4. **Cloud Deployment & Live Gemini Benchmarking**:
    - Set `GEMINI_API_KEY` and `ALLOWED_ORIGINS` on Render and deploy `backend/` via `render.yaml`.

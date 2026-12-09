@@ -1,6 +1,6 @@
 # AGENT CEO — Multi-Agent AI Event Planner
 
-[![Agent CEO CI](https://github.com/<OWNER>/<REPO>/actions/workflows/ci.yml/badge.svg)](https://github.com/<OWNER>/<REPO>/actions/workflows/ci.yml)
+[![Agent CEO CI](https://github.com/Dk-221/agent-ceo/actions/workflows/ci.yml/badge.svg)](https://github.com/Dk-221/agent-ceo/actions/workflows/ci.yml)
 
 > **Three AI Agents. One Perfectly Planned Event.**
 > Built for **Prompt Wars × Syntax Squad Hackathon | Hack2Skill Submission**

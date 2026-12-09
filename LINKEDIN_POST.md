@@ -22,7 +22,7 @@ If Devil's Advocate spots a budget overrun, schedule conflict, or missing task, 
 - **Backend:** Python, FastAPI, Pydantic, Uvicorn (with Server-Sent Events streaming)
 - **AI:** Google Gemini API (`google-genai` SDK) with structured JSON schemas + Deterministic Validators + clearly labelled Demo Mode
 
-🔗 **GitHub Repository:** `<INSERT_GITHUB_REPO_URL>`
+🔗 **GitHub Repository:** https://github.com/Dk-221/agent-ceo
 🌐 **Live Demo:** `<INSERT_LIVE_VERCEL_URL>`
 
 #PromptWars #SyntaxSquad #VibeCoding #BuildWithAI #Hack2skill #AgenticAI #MultiAgentSystems #GoogleGemini #FastAPI #ReactJS
