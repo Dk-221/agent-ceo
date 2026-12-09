@@ -33,15 +33,15 @@ interface DashboardPageProps {
 }
 
 const CHART_COLORS = [
-  '#8b5cf6',
-  '#3b82f6',
-  '#06b6d4',
-  '#10b981',
-  '#f59e0b',
-  '#ec4899',
+  '#4338ca',
+  '#2563eb',
+  '#0891b2',
+  '#059669',
+  '#d97706',
+  '#db2777',
   '#6366f1',
-  '#14b8a6',
-  '#f97316',
+  '#0d9488',
+  '#ea580c',
 ];
 
 interface CycleDiff {
@@ -143,16 +143,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   }));
 
   const severityBadge = (sev: string) => {
-    if (sev === 'Critical') return 'border-rose-500/40 bg-rose-500/15 text-rose-200';
-    if (sev === 'High') return 'border-orange-500/40 bg-orange-500/15 text-orange-200';
-    if (sev === 'Medium') return 'border-amber-500/40 bg-amber-500/15 text-amber-200';
-    return 'border-slate-600 bg-slate-800 text-slate-200';
+    if (sev === 'Critical') return 'border-rose-200 bg-rose-50 text-rose-800';
+    if (sev === 'High') return 'border-orange-200 bg-orange-50 text-orange-800';
+    if (sev === 'Medium') return 'border-amber-200 bg-amber-50 text-amber-800';
+    return 'border-slate-200 bg-slate-100 text-slate-700';
   };
 
   const priorityBadge = (pri: ChecklistItem['priority']) => {
-    if (pri === 'High') return 'border-rose-500/30 bg-rose-500/10 text-rose-200';
-    if (pri === 'Medium') return 'border-amber-500/30 bg-amber-500/10 text-amber-200';
-    return 'border-slate-700 bg-slate-800 text-slate-200';
+    if (pri === 'High') return 'border-rose-200 bg-rose-50 text-rose-700';
+    if (pri === 'Medium') return 'border-amber-200 bg-amber-50 text-amber-800';
+    return 'border-slate-200 bg-slate-100 text-slate-700';
   };
 
   const scrollTo = (id: string) => {
@@ -161,15 +161,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
-      {/* Mode + Approval Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-gradient-to-r from-[#0e1529] to-[#1e1b4b]/70 p-5 sm:flex-row sm:items-center sm:p-6">
+      {/* Executive Deep Navy Hero Header Banner */}
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-[#0f172a] p-5 text-white shadow-md sm:flex-row sm:items-center sm:p-6">
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                 data.mode_used === 'demo'
-                  ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
-                  : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
+                  ? 'border-amber-400/40 bg-amber-500/15 text-amber-200'
+                  : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
               }`}
             >
               {data.mode_label}
@@ -178,8 +178,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-bold ${
                 isApproved
-                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200'
-                  : 'border-rose-500/40 bg-rose-500/15 text-rose-200'
+                  ? 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200'
+                  : 'border-rose-400/40 bg-rose-500/20 text-rose-200'
               }`}
             >
               {isApproved ? (
@@ -201,9 +201,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <button
             type="button"
             onClick={onPlanNew}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-sm font-medium text-slate-100 hover:bg-slate-700"
           >
-            <PlusCircle className="h-4 w-4 text-violet-300" aria-hidden="true" />
+            <PlusCircle className="h-4 w-4 text-indigo-300" aria-hidden="true" />
             New Event
           </button>
 
@@ -221,7 +221,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             type="button"
             onClick={onGoToExport}
             aria-label="Go to Export and PDF page"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 hover:from-violet-500 hover:to-blue-500"
+            className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-slate-900 shadow-sm hover:bg-slate-100"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Export / PDF
@@ -241,7 +241,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             key={pill.id}
             type="button"
             onClick={() => scrollTo(pill.id)}
-            className="rounded-full border border-slate-800 bg-slate-900/80 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-violet-500/50 hover:text-white"
+            className="rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-400 hover:text-indigo-700"
           >
             {pill.label}
           </button>
@@ -250,52 +250,64 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
       {/* A. Event Overview Cards */}
       <section aria-label="Event overview metrics" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <TiltCard glowColor="rgba(139, 92, 246, 0.18)" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-            <Calendar className="h-4 w-4 text-violet-300" aria-hidden="true" />
+        <TiltCard
+          glowColor="rgba(67, 56, 202, 0.08)"
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+        >
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+            <Calendar className="h-4 w-4 text-indigo-600" aria-hidden="true" />
             Date &amp; Time
           </div>
-          <p className="mt-2 text-lg font-bold text-white">{data.event_input.event_date}</p>
-          <p className="text-xs text-slate-300">
+          <p className="mt-2 text-lg font-bold text-slate-900">{data.event_input.event_date}</p>
+          <p className="text-xs text-slate-600">
             Starts {data.event_input.event_start_time} &middot; {data.event_input.event_duration_hours} hrs
           </p>
         </TiltCard>
 
-        <TiltCard glowColor="rgba(59, 130, 246, 0.18)" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-            <Users className="h-4 w-4 text-blue-300" aria-hidden="true" />
+        <TiltCard
+          glowColor="rgba(37, 99, 235, 0.08)"
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+        >
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+            <Users className="h-4 w-4 text-blue-600" aria-hidden="true" />
             Guests &amp; Type
           </div>
-          <p className="mt-2 text-lg font-bold text-white">
+          <p className="mt-2 text-lg font-bold text-slate-900">
             {data.event_input.guest_count.toLocaleString('en-IN')} Guests
           </p>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-slate-600">
             {data.event_input.event_type} &middot; {data.event_input.event_location || 'Primary Venue'}
           </p>
         </TiltCard>
 
-        <TiltCard glowColor="rgba(16, 185, 129, 0.18)" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-            <IndianRupee className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+        <TiltCard
+          glowColor="rgba(5, 150, 105, 0.08)"
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+        >
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+            <IndianRupee className="h-4 w-4 text-emerald-600" aria-hidden="true" />
             Budget Utilization
           </div>
-          <p className="mt-2 text-lg font-bold text-white">
+          <p className="mt-2 text-lg font-bold text-slate-900">
             {formatINR(data.budget_summary.total_allocated_inr)}
           </p>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-slate-600">
             of {formatINR(data.budget_summary.total_budget_inr)} ({data.budget_summary.utilization_percentage}%)
           </p>
         </TiltCard>
 
-        <TiltCard glowColor="rgba(245, 158, 11, 0.18)" className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-            <ShieldCheck className="h-4 w-4 text-amber-300" aria-hidden="true" />
+        <TiltCard
+          glowColor="rgba(217, 119, 6, 0.08)"
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+        >
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+            <ShieldCheck className="h-4 w-4 text-amber-600" aria-hidden="true" />
             Agent Audit Cycles
           </div>
-          <p className="mt-2 text-lg font-bold text-white">
+          <p className="mt-2 text-lg font-bold text-slate-900">
             {data.audit_summary.review_cycle_count} / {data.max_cycles} Cycles
           </p>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-slate-600">
             {data.audit_summary.issues_corrected} corrected &middot; {data.audit_summary.unresolved_count}{' '}
             unresolved
           </p>
@@ -307,50 +319,52 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {/* B. Chronological Schedule */}
         <section
           aria-label="Event schedule timeline"
-          className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6 lg:col-span-7"
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7"
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-blue-300" aria-hidden="true" />
-              <h2 className="text-lg font-bold text-white">Event Schedule Timeline</h2>
+              <Clock className="h-5 w-5 text-blue-700" aria-hidden="true" />
+              <h2 className="text-lg font-bold text-slate-900">Event Schedule Timeline</h2>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-xs text-slate-300">
+              <span className="text-xs font-medium text-slate-600">
                 {data.plan.schedule.length} blocks &middot; Zero overlaps
               </span>
               <button
                 type="button"
                 onClick={() => downloadScheduleIcs(data)}
                 aria-label="Export schedule to .ics calendar"
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-blue-200 hover:bg-slate-700"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
               >
-                <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                <CalendarPlus className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
                 .ics
               </button>
             </div>
           </div>
 
-          <div className="relative space-y-4 border-l border-slate-700 pl-5">
+          <div className="relative space-y-4 border-l-2 border-slate-200 pl-5">
             {data.plan.schedule.map((item, idx) => (
               <div
                 key={`${item.activity_name}-${idx}`}
-                className="relative rounded-xl border border-slate-800 bg-[#0b1021] p-4"
+                className="relative rounded-xl border border-slate-200 bg-slate-50 p-4"
               >
-                <span className="absolute -left-[26px] top-5 h-3 w-3 rounded-full border-2 border-blue-400 bg-[#070b16]" />
+                <span className="absolute -left-[27px] top-5 h-3 w-3 rounded-full border-2 border-blue-600 bg-white" />
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-md bg-blue-500/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-200">
+                  <span className="rounded-md border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-blue-800">
                     {item.start_time} – {item.end_time}
                   </span>
-                  <span className="text-xs text-slate-300">{item.duration_minutes} mins</span>
+                  <span className="text-xs font-medium text-slate-500">
+                    {item.duration_minutes} mins
+                  </span>
                 </div>
-                <h3 className="mt-2 font-semibold text-white">{item.activity_name}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-300">{item.description}</p>
+                <h3 className="mt-2 font-semibold text-slate-900">{item.activity_name}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.description}</p>
                 {item.required_resources.length > 0 && (
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {item.required_resources.map((res, rIdx) => (
                       <span
                         key={rIdx}
-                        className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] text-slate-200"
+                        className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700"
                       >
                         {res}
                       </span>
@@ -365,34 +379,34 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {/* C. Budget Allocation & Donut Chart */}
         <section
           aria-label="Budget allocation and breakdown"
-          className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6 lg:col-span-5"
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-5"
         >
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <IndianRupee className="h-5 w-5 text-emerald-300" aria-hidden="true" />
-              <h2 className="text-lg font-bold text-white">Budget Allocation</h2>
+              <IndianRupee className="h-5 w-5 text-emerald-700" aria-hidden="true" />
+              <h2 className="text-lg font-bold text-slate-900">Budget Allocation</h2>
             </div>
-            <span className="text-xs font-medium text-emerald-300">
+            <span className="text-xs font-semibold text-emerald-700">
               Remaining: {formatINRPrecise(data.budget_summary.remaining_inr)}
             </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-800 bg-[#0b1021] p-3 text-center text-xs">
+          <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-center text-xs">
             <div>
-              <p className="text-slate-300">Total Cap</p>
-              <p className="mt-0.5 font-bold text-white">
+              <p className="text-slate-500">Total Cap</p>
+              <p className="mt-0.5 font-bold text-slate-900">
                 {formatINR(data.budget_summary.total_budget_inr)}
               </p>
             </div>
             <div>
-              <p className="text-slate-300">Allocated</p>
-              <p className="mt-0.5 font-bold text-violet-200">
+              <p className="text-slate-500">Allocated</p>
+              <p className="mt-0.5 font-bold text-indigo-700">
                 {formatINR(data.budget_summary.total_allocated_inr)}
               </p>
             </div>
             <div>
-              <p className="text-slate-300">Contingency</p>
-              <p className="mt-0.5 font-bold text-emerald-200">
+              <p className="text-slate-500">Contingency</p>
+              <p className="mt-0.5 font-bold text-emerald-700">
                 {formatINR(data.budget_summary.contingency_inr)} (
                 {data.budget_summary.contingency_percentage}%)
               </p>
@@ -424,20 +438,21 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 <Tooltip
                   formatter={(value: number) => formatINRPrecise(value)}
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    borderColor: '#334155',
+                    backgroundColor: '#ffffff',
+                    borderColor: '#cbd5e1',
                     borderRadius: '0.75rem',
-                    color: '#f8fafc',
+                    color: '#0f172a',
                     fontSize: '12px',
+                    boxShadow: '0 4px 12px rgba(15, 23, 42, 0.08)',
                   }}
                 />
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                 Allocated
               </span>
-              <span className="text-sm font-extrabold text-white">
+              <span className="text-sm font-extrabold text-slate-900">
                 {formatINR(data.budget_summary.total_allocated_inr)}
               </span>
             </div>
@@ -449,7 +464,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               return (
                 <div
                   key={`${b.category}-${idx}`}
-                  className="rounded-xl border border-slate-800 bg-[#0b1021] p-3"
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2">
@@ -458,16 +473,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         style={{ backgroundColor: color }}
                         aria-hidden="true"
                       />
-                      <span className="truncate text-xs font-semibold text-white">
+                      <span className="truncate text-xs font-semibold text-slate-900">
                         {b.category}
                       </span>
                     </div>
-                    <div className="shrink-0 text-right font-mono text-xs font-semibold text-slate-200">
+                    <div className="shrink-0 text-right font-mono text-xs font-semibold text-slate-800">
                       {formatINRPrecise(b.allocated_amount_inr)}{' '}
-                      <span className="text-slate-300">({b.percentage}%)</span>
+                      <span className="text-slate-500">({b.percentage}%)</span>
                     </div>
                   </div>
-                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                     <div
                       className="h-full rounded-full"
                       style={{
@@ -476,7 +491,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       }}
                     />
                   </div>
-                  <p className="mt-1.5 text-[11px] text-slate-300">{b.explanation}</p>
+                  <p className="mt-1.5 text-[11px] text-slate-600">{b.explanation}</p>
                 </div>
               );
             })}
@@ -488,14 +503,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       <section
         id="sec-checklist"
         aria-label="Interactive event checklist"
-        className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6"
+        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
       >
         <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <ListChecks className="h-5 w-5 text-violet-300" aria-hidden="true" />
+            <ListChecks className="h-5 w-5 text-indigo-700" aria-hidden="true" />
             <div>
-              <h2 className="text-lg font-bold text-white">Interactive Task Checklist</h2>
-              <p className="text-xs text-slate-300">
+              <h2 className="text-lg font-bold text-slate-900">Interactive Task Checklist</h2>
+              <p className="text-xs text-slate-600">
                 Progress saved automatically in browser localStorage
               </p>
             </div>
@@ -508,21 +523,21 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               aria-valuenow={checklistPct}
               aria-valuemin={0}
               aria-valuemax={100}
-              className="h-2.5 w-36 overflow-hidden rounded-full bg-slate-800 sm:w-40"
+              className="h-2.5 w-36 overflow-hidden rounded-full bg-slate-200 sm:w-40"
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-violet-500 to-emerald-400 transition-all"
+                className="h-full rounded-full bg-emerald-600 transition-all"
                 style={{ width: `${checklistPct}%` }}
               />
             </div>
-            <span className="font-mono text-xs font-bold text-emerald-300">
+            <span className="font-mono text-xs font-bold text-emerald-700">
               {completedTasks}/{totalTasks} ({checklistPct}%)
             </span>
             {completedTasks > 0 && (
               <button
                 type="button"
                 onClick={onResetChecklist}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-200 hover:bg-slate-700"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 Reset
@@ -535,10 +550,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           {(['Before Event', 'During Event', 'After Event'] as const).map((phase) => {
             const phaseTasks = data.plan.checklist.filter((t) => t.phase === phase);
             return (
-              <div key={phase} className="rounded-xl border border-slate-800 bg-[#0b1021] p-4">
-                <div className="mb-3 flex items-center justify-between border-b border-slate-800 pb-2">
-                  <h3 className="text-sm font-bold text-white">{phase}</h3>
-                  <span className="text-xs text-slate-300">{phaseTasks.length} tasks</span>
+              <div key={phase} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div className="mb-3 flex items-center justify-between border-b border-slate-200 pb-2">
+                  <h3 className="text-sm font-bold text-slate-900">{phase}</h3>
+                  <span className="text-xs font-medium text-slate-500">
+                    {phaseTasks.length} tasks
+                  </span>
                 </div>
                 <div className="space-y-2.5">
                   {phaseTasks.map((task) => {
@@ -548,8 +565,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         key={task.id}
                         className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition ${
                           done
-                            ? 'border-emerald-500/20 bg-emerald-950/15 opacity-80'
-                            : 'border-slate-800 bg-slate-900/60 hover:border-slate-700'
+                            ? 'border-emerald-200 bg-emerald-50/70 opacity-85'
+                            : 'border-slate-200 bg-white hover:border-slate-300'
                         }`}
                       >
                         <input
@@ -557,13 +574,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                           checked={done}
                           aria-label={`Mark ${task.task_name} as ${done ? 'pending' : 'completed'}`}
                           onChange={() => onToggleTask(task.id)}
-                          className="mt-1 h-4 w-4 rounded border-slate-600 bg-slate-900 accent-violet-500"
+                          className="mt-1 h-4 w-4 rounded border-slate-300 accent-indigo-700"
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center justify-between gap-1.5">
                             <span
                               className={`text-xs font-semibold ${
-                                done ? 'line-through text-slate-400' : 'text-white'
+                                done ? 'line-through text-slate-500' : 'text-slate-900'
                               }`}
                             >
                               {task.task_name}
@@ -576,8 +593,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                               {task.priority}
                             </span>
                           </div>
-                          <p className="mt-1 text-[11px] text-slate-300">{task.description}</p>
-                          <p className="mt-1 font-mono text-[10px] text-slate-400">
+                          <p className="mt-1 text-[11px] text-slate-600">{task.description}</p>
+                          <p className="mt-1 font-mono text-[10px] text-slate-500">
                             Deadline: {task.deadline}
                           </p>
                         </div>
@@ -596,26 +613,26 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {/* E. Risk Analysis */}
         <section
           aria-label="Risk analysis and detected issues"
-          className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6"
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
         >
           <div className="mb-4 flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-amber-300" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-white">Risk Analysis &amp; Detected Issues</h2>
+            <AlertTriangle className="h-5 w-5 text-amber-600" aria-hidden="true" />
+            <h2 className="text-lg font-bold text-slate-900">Risk Analysis &amp; Detected Issues</h2>
           </div>
 
           {data.unresolved_issues.length > 0 && (
-            <div className="mb-4 rounded-xl border border-rose-500/40 bg-rose-950/25 p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-rose-200">
+            <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-rose-800">
                 Unresolved Issues Requiring Human Review ({data.unresolved_issues.length})
               </p>
               <div className="mt-2 space-y-2">
                 {data.unresolved_issues.map((u) => (
                   <div
                     key={u.id}
-                    className="rounded-lg border border-rose-500/20 bg-slate-950/50 p-3"
+                    className="rounded-lg border border-rose-200 bg-white p-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-white">{u.title}</span>
+                      <span className="text-xs font-semibold text-slate-900">{u.title}</span>
                       <span
                         className={`rounded border px-2 py-0.5 text-[10px] font-semibold ${severityBadge(
                           u.severity
@@ -624,8 +641,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         {u.severity}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-200">{u.explanation}</p>
-                    <p className="mt-1 text-xs text-emerald-300">
+                    <p className="mt-1 text-xs text-slate-600">{u.explanation}</p>
+                    <p className="mt-1 text-xs font-medium text-emerald-700">
                       Fix: {u.recommended_correction}
                     </p>
                   </div>
@@ -642,7 +659,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 resolved: !data.unresolved_issues.some((u) => u.title === iss.title),
               }))
             ).length === 0 ? (
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/15 p-4 text-sm text-emerald-200">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
                 No issues were flagged across review cycles.
               </div>
             ) : (
@@ -657,12 +674,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 .map((iss, idx) => (
                   <div
                     key={`${iss.id}-${iss.cycle}-${idx}`}
-                    className="rounded-xl border border-slate-800 bg-[#0b1021] p-4"
+                    className="rounded-xl border border-slate-200 bg-slate-50 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-white">{iss.title}</span>
+                      <span className="text-xs font-bold text-slate-900">{iss.title}</span>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded border border-slate-700 bg-slate-900 px-2 py-0.5 text-[10px] text-slate-200">
+                        <span className="rounded border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-medium text-slate-600">
                           Cycle {iss.cycle} &middot; {iss.source}
                         </span>
                         <span
@@ -675,16 +692,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         <span
                           className={`rounded border px-2 py-0.5 text-[10px] font-semibold ${
                             iss.resolved
-                              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
-                              : 'border-rose-500/30 bg-rose-500/10 text-rose-200'
+                              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                              : 'border-rose-200 bg-rose-50 text-rose-800'
                           }`}
                         >
                           {iss.resolved ? 'Resolved' : 'Unresolved'}
                         </span>
                       </div>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-300">{iss.explanation}</p>
-                    <p className="mt-1 text-xs text-blue-200">
+                    <p className="mt-1.5 text-xs text-slate-600">{iss.explanation}</p>
+                    <p className="mt-1 text-xs font-medium text-indigo-700">
                       Solution: {iss.recommended_correction}
                     </p>
                   </div>
@@ -696,37 +713,39 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         {/* F. Agent Audit Trail */}
         <section
           aria-label="Agent audit trail and cycle revisions"
-          className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6"
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
         >
           <div className="mb-4 flex items-center gap-2">
-            <GitCompareArrows className="h-5 w-5 text-emerald-300" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-white">Agent Audit Trail &amp; Revision Diff</h2>
+            <GitCompareArrows className="h-5 w-5 text-emerald-700" aria-hidden="true" />
+            <h2 className="text-lg font-bold text-slate-900">
+              Agent Audit Trail &amp; Revision Diff
+            </h2>
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-slate-800 bg-[#0b1021] p-3 text-center">
-              <p className="text-[11px] text-slate-300">Cycles</p>
-              <p className="mt-1 text-lg font-bold text-white">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+              <p className="text-[11px] text-slate-500">Cycles</p>
+              <p className="mt-1 text-lg font-bold text-slate-900">
                 {data.audit_summary.review_cycle_count}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#0b1021] p-3 text-center">
-              <p className="text-[11px] text-slate-300">Identified</p>
-              <p className="mt-1 text-lg font-bold text-amber-200">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+              <p className="text-[11px] text-slate-500">Identified</p>
+              <p className="mt-1 text-lg font-bold text-amber-700">
                 {data.audit_summary.total_issues_identified}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#0b1021] p-3 text-center">
-              <p className="text-[11px] text-slate-300">Corrected</p>
-              <p className="mt-1 text-lg font-bold text-emerald-200">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+              <p className="text-[11px] text-slate-500">Corrected</p>
+              <p className="mt-1 text-lg font-bold text-emerald-700">
                 {data.audit_summary.issues_corrected}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#0b1021] p-3 text-center">
-              <p className="text-[11px] text-slate-300">Decision</p>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center">
+              <p className="text-[11px] text-slate-500">Decision</p>
               <p
                 className={`mt-1 text-xs font-bold ${
-                  isApproved ? 'text-emerald-300' : 'text-rose-300'
+                  isApproved ? 'text-emerald-700' : 'text-rose-700'
                 }`}
               >
                 {data.audit_summary.final_validation_decision}
@@ -734,7 +753,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </div>
           </div>
 
-          <p className="mt-4 rounded-xl border border-slate-800 bg-[#0b1021] p-3.5 text-xs leading-relaxed text-slate-200">
+          <p className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-700">
             {data.final_feedback.summary_explanation}
           </p>
 
@@ -748,7 +767,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               return (
                 <div
                   key={cycle.cycle_number}
-                  className="rounded-xl border border-slate-800 bg-[#0b1021]"
+                  className="rounded-xl border border-slate-200 bg-slate-50"
                 >
                   <button
                     type="button"
@@ -758,45 +777,45 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-white">
+                      <span className="font-mono text-xs font-bold text-slate-900">
                         Cycle {cycle.cycle_number}
                       </span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                           passed
-                            ? 'bg-emerald-500/15 text-emerald-200'
-                            : 'bg-amber-500/15 text-amber-200'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-amber-100 text-amber-800'
                         }`}
                       >
                         {cycle.devils_advocate_feedback.validation_status}
                       </span>
-                      <span className="text-xs text-slate-300">
+                      <span className="text-xs text-slate-600">
                         Allocated: {formatINR(cycle.deterministic_checks.budget_total_allocated)}
                       </span>
                     </div>
                     {open ? (
-                      <ChevronUp className="h-4 w-4 shrink-0 text-slate-300" aria-hidden="true" />
+                      <ChevronUp className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 shrink-0 text-slate-300" aria-hidden="true" />
+                      <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
                     )}
                   </button>
 
                   {open && (
-                    <div className="space-y-3 border-t border-slate-800 px-4 py-3 text-xs text-slate-200">
+                    <div className="space-y-3 border-t border-slate-200 bg-white px-4 py-3 text-xs text-slate-700">
                       <p>
-                        <strong className="text-blue-300">Mastermind:</strong>{' '}
+                        <strong className="text-blue-700">Mastermind:</strong>{' '}
                         {cycle.mastermind_brief.execution_status}
                       </p>
                       <p>
-                        <strong className="text-cyan-300">Deterministic Validator:</strong>{' '}
+                        <strong className="text-indigo-700">Deterministic Validator:</strong>{' '}
                         {cycle.deterministic_checks.passed ? 'Passed' : 'Failed'} (Within Budget:{' '}
                         {String(cycle.deterministic_checks.budget_within_limit)}, Overlaps:{' '}
                         {cycle.deterministic_checks.schedule_overlap_count})
                       </p>
 
                       {cycle.devils_advocate_feedback.issues_detected.length > 0 && (
-                        <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
-                          <p className="mb-1.5 font-semibold text-amber-200">
+                        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                          <p className="mb-1.5 font-semibold text-amber-800">
                             Devil&apos;s Advocate Issues (
                             {cycle.devils_advocate_feedback.issues_detected.length}):
                           </p>
@@ -818,18 +837,18 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       )}
 
                       {diff && (
-                        <div className="space-y-2 rounded-lg border border-violet-500/30 bg-violet-950/20 p-3">
-                          <p className="font-semibold text-violet-200">
+                        <div className="space-y-2 rounded-lg border border-indigo-200 bg-indigo-50/60 p-3">
+                          <p className="font-semibold text-indigo-900">
                             Workhorse Changes (Cycle {cycle.cycle_number} vs Cycle{' '}
                             {cycle.cycle_number - 1}):
                           </p>
 
                           <div>
-                            <p className="text-[11px] font-semibold text-slate-300">
+                            <p className="text-[11px] font-semibold text-slate-700">
                               Budget Diff (Net:{' '}
                               <span
                                 className={
-                                  diff.totalBudgetDelta <= 0 ? 'text-emerald-300' : 'text-amber-300'
+                                  diff.totalBudgetDelta <= 0 ? 'text-emerald-700' : 'text-amber-700'
                                 }
                               >
                                 {diff.totalBudgetDelta > 0 ? '+' : ''}
@@ -845,7 +864,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                     {formatINR(bc.curr)}{' '}
                                     <span
                                       className={
-                                        bc.delta < 0 ? 'text-emerald-300' : 'text-amber-300'
+                                        bc.delta < 0 ? 'text-emerald-700' : 'text-amber-700'
                                       }
                                     >
                                       ({bc.delta > 0 ? '+' : ''}
@@ -855,32 +874,32 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                                 ))}
                               </ul>
                             ) : (
-                              <p className="text-[11px] text-slate-300">No budget line changes.</p>
+                              <p className="text-[11px] text-slate-600">No budget line changes.</p>
                             )}
                           </div>
 
                           <div>
-                            <p className="text-[11px] font-semibold text-slate-300">
+                            <p className="text-[11px] font-semibold text-slate-700">
                               Schedule Diff:
                             </p>
                             {diff.addedSchedule.length === 0 &&
                             diff.removedSchedule.length === 0 &&
                             diff.modifiedSchedule.length === 0 ? (
-                              <p className="text-[11px] text-slate-300">No schedule changes.</p>
+                              <p className="text-[11px] text-slate-600">No schedule changes.</p>
                             ) : (
                               <ul className="mt-1 space-y-0.5 text-[11px]">
                                 {diff.addedSchedule.map((a, i) => (
-                                  <li key={`add-${i}`} className="text-emerald-300">
+                                  <li key={`add-${i}`} className="text-emerald-800">
                                     + Added: {a}
                                   </li>
                                 ))}
                                 {diff.modifiedSchedule.map((m, i) => (
-                                  <li key={`mod-${i}`} className="text-blue-200">
+                                  <li key={`mod-${i}`} className="text-blue-800">
                                     ~ Modified: {m}
                                   </li>
                                 ))}
                                 {diff.removedSchedule.map((r, i) => (
-                                  <li key={`rem-${i}`} className="text-rose-300">
+                                  <li key={`rem-${i}`} className="text-rose-700">
                                     - Removed: {r}
                                   </li>
                                 ))}
@@ -902,30 +921,32 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       <section
         id="sec-strategy"
         aria-label="Mastermind strategic objectives and constraints"
-        className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 sm:p-6"
+        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
       >
         <div className="mb-4 flex items-center gap-2">
-          <BrainCircuit className="h-5 w-5 text-blue-300" aria-hidden="true" />
-          <h2 className="text-lg font-bold text-white">Mastermind Strategic Brief &amp; Constraints</h2>
+          <BrainCircuit className="h-5 w-5 text-blue-700" aria-hidden="true" />
+          <h2 className="text-lg font-bold text-slate-900">
+            Mastermind Strategic Brief &amp; Constraints
+          </h2>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
-          <div className="rounded-xl border border-slate-800 bg-[#0b1021] p-4">
-            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-blue-300">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-blue-700">
               Planning Objectives
             </h3>
-            <ul className="space-y-1.5 text-xs text-slate-200">
+            <ul className="space-y-1.5 text-xs text-slate-700">
               {data.mastermind_brief.planning_objectives.map((obj, idx) => (
                 <li key={idx}>&bull; {obj}</li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-[#0b1021] p-4">
-            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-violet-300">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-indigo-700">
               Enforced Hard Constraints
             </h3>
-            <ul className="space-y-1.5 text-xs text-slate-200">
+            <ul className="space-y-1.5 text-xs text-slate-700">
               {data.mastermind_brief.constraints.map((c, idx) => (
                 <li key={idx}>&bull; {c}</li>
               ))}

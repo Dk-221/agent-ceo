@@ -110,14 +110,14 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
   const statusBadge = (ev: ExecutionEvent | null) => {
     if (!ev) {
       return (
-        <span className="whitespace-nowrap rounded-full border border-slate-700 bg-slate-800 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300">
+        <span className="whitespace-nowrap rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
           Waiting
         </span>
       );
     }
     if (ev.status === 'in_progress' || ev.status === 'started') {
       return (
-        <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-blue-500/40 bg-blue-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-blue-200">
+        <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
           <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
           Cycle {ev.cycle} &middot; Active
         </span>
@@ -125,13 +125,13 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
     }
     if (ev.status === 'warning' || ev.status === 'failed') {
       return (
-        <span className="whitespace-nowrap rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
+        <span className="whitespace-nowrap rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
           Cycle {ev.cycle} &middot; Flagged
         </span>
       );
     }
     return (
-      <span className="whitespace-nowrap rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
+      <span className="whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
         Cycle {ev.cycle} &middot; Done
       </span>
     );
@@ -151,21 +151,21 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
       {/* Header & Mode Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900/75 p-6 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold text-white">Live Agent Orchestration</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Live Agent Orchestration</h1>
             <span
               className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                 isDemoMode
-                  ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
-                  : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
+                  ? 'border-amber-300 bg-amber-50 text-amber-800'
+                  : 'border-emerald-300 bg-emerald-50 text-emerald-800'
               }`}
             >
               {isDemoMode ? 'DEMO MODE (Deterministic Simulation)' : 'LIVE GEMINI AI'}
             </span>
           </div>
-          <p className="mt-1 text-sm text-slate-300">
+          <p className="mt-1 text-sm text-slate-600">
             Real-time SSE stream from FastAPI orchestrator &middot; Cycle {currentCycle} of 3
             {isRunning ? ` · Total elapsed: ${totalElapsedSec.toFixed(1)}s` : ''}
           </p>
@@ -176,7 +176,7 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
             <button
               type="button"
               onClick={onSwitchToDemoMode}
-              className="inline-flex items-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/20 px-4 py-2.5 text-sm font-semibold text-amber-200 transition hover:bg-amber-500/30"
+              className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-900 transition hover:bg-amber-100"
             >
               <Zap className="h-4 w-4" aria-hidden="true" />
               Switch to Demo Mode
@@ -186,7 +186,7 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
             <button
               type="button"
               onClick={onGoToDashboard}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 hover:from-emerald-500 hover:to-teal-500"
+              className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-600"
             >
               Open Event Dashboard
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -196,7 +196,7 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
             <button
               type="button"
               onClick={onBackToForm}
-              className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
             >
               Back to Form
             </button>
@@ -213,14 +213,14 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
           return (
             <div
               key={step.label}
-              className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-semibold ${
+              className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs font-semibold shadow-xs ${
                 active
-                  ? 'border-blue-500/50 bg-blue-500/15 text-blue-200'
+                  ? 'border-blue-300 bg-blue-50 text-blue-800'
                   : done
-                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                   : warn
-                  ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
-                  : 'border-slate-800 bg-slate-900/60 text-slate-400'
+                  ? 'border-amber-300 bg-amber-50 text-amber-800'
+                  : 'border-slate-200 bg-white text-slate-500'
               }`}
             >
               <span>{step.label}</span>
@@ -231,7 +231,7 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
               ) : warn ? (
                 <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
               ) : (
-                <span className="h-2 w-2 rounded-full bg-slate-600" />
+                <span className="h-2 w-2 rounded-full bg-slate-300" />
               )}
             </div>
           );
@@ -241,10 +241,10 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
       {showDemoFallback && isRunning && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/40 bg-amber-950/30 p-4 text-sm text-amber-200"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"
         >
           <div className="flex items-center gap-2.5">
-            <Clock className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
+            <Clock className="h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
             <span>
               Cycle {currentCycle} is taking longer than expected ({cycleElapsedSec.toFixed(0)}s).
               You can wait for Gemini or switch immediately to Demo Mode.
@@ -253,7 +253,7 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
           <button
             type="button"
             onClick={onSwitchToDemoMode}
-            className="rounded-lg bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
+            className="rounded-lg bg-amber-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-amber-500"
           >
             Switch to Demo Mode
           </button>
@@ -263,20 +263,20 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
       {error && (
         <div
           role="alert"
-          className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-rose-500/40 bg-rose-950/30 p-4 text-sm text-rose-200"
+          className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-900"
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-300" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />
             <div>
               <p className="font-semibold">Orchestration Stopped</p>
-              <p className="text-rose-200">{error}</p>
+              <p className="text-rose-700">{error}</p>
             </div>
           </div>
           {!isDemoMode && (
             <button
               type="button"
               onClick={onSwitchToDemoMode}
-              className="rounded-lg bg-amber-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
+              className="rounded-lg bg-amber-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-amber-500"
             >
               Switch to Demo Mode
             </button>
@@ -288,19 +288,19 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
       <div className="grid gap-6 lg:grid-cols-3">
         {/* MASTERMIND */}
         <TiltCard
-          glowColor="rgba(59, 130, 246, 0.22)"
-          className="rounded-2xl border border-blue-500/30 bg-slate-900/75 p-6"
+          glowColor="rgba(37, 99, 235, 0.08)"
+          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                 <BrainCircuit className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <h2 className="font-bold text-white">MASTERMIND</h2>
-                <p className="text-xs text-slate-300">
+                <h2 className="font-bold text-slate-900">MASTERMIND</h2>
+                <p className="text-xs text-slate-600">
                   Strategist &middot;{' '}
-                  <span className="font-mono text-blue-300" aria-label="Mastermind elapsed time">
+                  <span className="font-mono font-semibold text-blue-700" aria-label="Mastermind elapsed time">
                     {mastermindElapsed}
                   </span>
                 </p>
@@ -310,26 +310,26 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
           </div>
 
           <div className="mt-5 space-y-3 text-sm">
-            <div className="rounded-xl border border-slate-800 bg-[#0b1021] p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 Current Task
               </p>
-              <p className="mt-1 text-slate-200">
+              <p className="mt-1 font-medium text-slate-900">
                 {mastermindEv?.phase || 'Awaiting orchestration start'}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#0b1021] p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 Delegation Activity
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1 text-xs leading-relaxed text-slate-700">
                 {activePlan?.mastermind_brief.execution_status ||
                   mastermindEv?.message ||
                   'Will analyze constraints and delegate deliverables.'}
               </p>
               {activePlan?.mastermind_brief.revision_directives &&
                 activePlan.mastermind_brief.revision_directives.length > 0 && (
-                  <ul className="mt-2 space-y-1 border-t border-slate-800 pt-2 text-xs text-blue-200">
+                  <ul className="mt-2 space-y-1 border-t border-slate-200 pt-2 text-xs text-blue-800">
                     {activePlan.mastermind_brief.revision_directives.map((dir, i) => (
                       <li key={i}>&rarr; {dir}</li>
                     ))}
@@ -341,19 +341,19 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
 
         {/* WORKHORSE */}
         <TiltCard
-          glowColor="rgba(139, 92, 246, 0.22)"
-          className="rounded-2xl border border-violet-500/30 bg-slate-900/75 p-6"
+          glowColor="rgba(79, 70, 229, 0.08)"
+          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
                 <ClipboardList className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <h2 className="font-bold text-white">WORKHORSE</h2>
-                <p className="text-xs text-slate-300">
+                <h2 className="font-bold text-slate-900">WORKHORSE</h2>
+                <p className="text-xs text-slate-600">
                   Executor &middot;{' '}
-                  <span className="font-mono text-violet-300" aria-label="Workhorse elapsed time">
+                  <span className="font-mono font-semibold text-indigo-700" aria-label="Workhorse elapsed time">
                     {workhorseElapsed}
                   </span>
                 </p>
@@ -363,11 +363,11 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
           </div>
 
           <div className="mt-5 space-y-3 text-sm">
-            <div className="rounded-xl border border-slate-800 bg-[#0b1021] p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 Latest Execution Update
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1 text-xs leading-relaxed text-slate-700">
                 {workhorseEv?.message || 'Waiting for Mastermind delegation...'}
               </p>
             </div>
@@ -401,10 +401,10 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
               ].map((d) => (
                 <div
                   key={d.label}
-                  className="rounded-xl border border-slate-800 bg-[#0b1021] p-2.5"
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-2.5"
                 >
-                  <p className="text-[10px] uppercase text-slate-400">{d.label}</p>
-                  <p className="mt-1 text-xs font-semibold text-violet-200">{d.val}</p>
+                  <p className="text-[10px] font-semibold uppercase text-slate-500">{d.label}</p>
+                  <p className="mt-1 text-xs font-bold text-indigo-700">{d.val}</p>
                 </div>
               ))}
             </div>
@@ -413,20 +413,20 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
 
         {/* DEVIL'S ADVOCATE */}
         <TiltCard
-          glowColor="rgba(245, 158, 11, 0.22)"
-          className="rounded-2xl border border-amber-500/30 bg-slate-900/75 p-6"
+          glowColor="rgba(217, 119, 6, 0.08)"
+          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-300">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
                 <ShieldAlert className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <h2 className="truncate font-bold text-white">DEVIL&apos;S ADVOCATE</h2>
-                <p className="text-xs text-slate-300">
+                <h2 className="truncate font-bold text-slate-900">DEVIL&apos;S ADVOCATE</h2>
+                <p className="text-xs text-slate-600">
                   Auditor &middot;{' '}
                   <span
-                    className="font-mono text-amber-300"
+                    className="font-mono font-semibold text-amber-700"
                     aria-label="Devil's Advocate elapsed time"
                   >
                     {daElapsed}
@@ -438,23 +438,23 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
           </div>
 
           <div className="mt-5 space-y-3 text-sm">
-            <div className="rounded-xl border border-slate-800 bg-[#0b1021] p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 Validation Activity
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300">
+              <p className="mt-1 text-xs leading-relaxed text-slate-700">
                 {daEv?.message || validatorEv?.message || 'Waiting for Workhorse deliverables...'}
               </p>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#0b1021] px-3 py-2.5">
-              <span className="text-xs text-slate-300">Audit Decision</span>
+            <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
+              <span className="text-xs font-medium text-slate-600">Audit Decision</span>
               {activePlan ? (
                 <span
                   className={`inline-flex items-center gap-1 text-xs font-bold ${
                     activePlan.approval_status === 'APPROVED'
-                      ? 'text-emerald-300'
-                      : 'text-rose-300'
+                      ? 'text-emerald-700'
+                      : 'text-rose-700'
                   }`}
                 >
                   {activePlan.approval_status === 'APPROVED' ? (
@@ -465,7 +465,7 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
                   {activePlan.approval_status}
                 </span>
               ) : (
-                <span className="text-xs text-slate-400">Pending</span>
+                <span className="text-xs text-slate-500">Pending</span>
               )}
             </div>
           </div>
@@ -473,32 +473,32 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
       </div>
 
       {/* Execution Timeline */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Terminal className="h-5 w-5 text-violet-300" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-white">Backend Execution Timeline</h2>
+            <Terminal className="h-5 w-5 text-indigo-700" aria-hidden="true" />
+            <h2 className="text-lg font-bold text-slate-900">Backend Execution Timeline</h2>
           </div>
-          <span className="text-xs text-slate-300">{events.length} events logged</span>
+          <span className="text-xs font-medium text-slate-500">{events.length} events logged</span>
         </div>
 
         <div className="max-h-96 space-y-2.5 overflow-y-auto pr-1">
           {events.map((ev, idx) => {
             const color =
               ev.agent === 'MASTERMIND'
-                ? 'text-blue-300 border-blue-500/30 bg-blue-500/10'
+                ? 'text-blue-700 border-blue-200 bg-blue-50'
                 : ev.agent === 'WORKHORSE'
-                ? 'text-violet-300 border-violet-500/30 bg-violet-500/10'
+                ? 'text-indigo-700 border-indigo-200 bg-indigo-50'
                 : ev.agent === 'DEVILS_ADVOCATE'
-                ? 'text-amber-300 border-amber-500/30 bg-amber-500/10'
+                ? 'text-amber-800 border-amber-200 bg-amber-50'
                 : ev.agent === 'VALIDATOR'
-                ? 'text-cyan-300 border-cyan-500/30 bg-cyan-500/10'
-                : 'text-slate-200 border-slate-700 bg-slate-800';
+                ? 'text-cyan-800 border-cyan-200 bg-cyan-50'
+                : 'text-slate-700 border-slate-200 bg-slate-100';
 
             return (
               <div
                 key={`${ev.timestamp}-${idx}`}
-                className="flex flex-col gap-2 rounded-xl border border-slate-800 bg-[#0b1021] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-start gap-3">
                   <span
@@ -508,13 +508,13 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-semibold text-white">{ev.phase}</span>
-                      <span className="text-[11px] text-slate-400">Cycle {ev.cycle}</span>
+                      <span className="text-xs font-semibold text-slate-900">{ev.phase}</span>
+                      <span className="text-[11px] text-slate-500">Cycle {ev.cycle}</span>
                     </div>
-                    <p className="mt-0.5 text-xs text-slate-300">{ev.message}</p>
+                    <p className="mt-0.5 text-xs text-slate-600">{ev.message}</p>
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-slate-400">
+                <div className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-slate-500">
                   <Clock className="h-3 w-3" aria-hidden="true" />
                   {new Date(ev.timestamp).toLocaleTimeString()}
                 </div>
@@ -522,7 +522,7 @@ export const LiveAgentsPage: React.FC<LiveAgentsPageProps> = ({
             );
           })}
           {events.length === 0 && (
-            <p className="text-sm text-slate-300">Connecting to orchestrator stream&hellip;</p>
+            <p className="text-sm text-slate-600">Connecting to orchestrator stream&hellip;</p>
           )}
         </div>
       </div>

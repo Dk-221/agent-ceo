@@ -187,7 +187,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#070b16] text-slate-100">
+    <div className="min-h-screen overflow-x-hidden bg-[#f8fafc] text-slate-900">
       <Navbar
         currentPage={currentPage}
         onNavigate={setCurrentPage}

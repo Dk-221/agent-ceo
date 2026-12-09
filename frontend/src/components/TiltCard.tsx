@@ -9,9 +9,11 @@ interface TiltCardProps {
 export const TiltCard: React.FC<TiltCardProps> = ({
   children,
   className = '',
-  glowColor = 'rgba(139, 92, 246, 0.18)',
+  glowColor = 'rgba(67, 56, 202, 0.08)',
 }) => {
-  const [transform, setTransform] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
+  const [transform, setTransform] = useState(
+    'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)'
+  );
   const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -19,10 +21,12 @@ export const TiltCard: React.FC<TiltCardProps> = ({
     const rect = e.currentTarget.getBoundingClientRect();
     const xPct = (e.clientX - rect.left) / rect.width;
     const yPct = (e.clientY - rect.top) / rect.height;
-    const rotateY = (xPct - 0.5) * 9;
-    const rotateX = (0.5 - yPct) * 9;
+    const rotateY = (xPct - 0.5) * 7;
+    const rotateX = (0.5 - yPct) * 7;
     setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.012,1.012,1.012)`
+      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
+        2
+      )}deg) scale3d(1.008,1.008,1.008)`
     );
     setSpot({ x: xPct * 100, y: yPct * 100, active: true });
   };
@@ -50,7 +54,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, ${glowColor}, transparent 65%)`,
+          background: `radial-gradient(340px circle at ${spot.x}% ${spot.y}%, ${glowColor}, transparent 65%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

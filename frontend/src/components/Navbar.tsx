@@ -62,25 +62,25 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isDemo = activePlan ? activePlan.mode_used === 'demo' : !health?.live_ai_available;
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-slate-800/80 bg-[#070b16]/90 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <button
           type="button"
           aria-label="Agent CEO Home"
           onClick={() => onNavigate('landing')}
-          className="flex items-center gap-2.5 text-left transition hover:opacity-90"
+          className="flex items-center gap-2.5 text-left transition hover:opacity-85"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-blue-500 shadow-lg shadow-violet-600/25">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0f172a] shadow-sm">
             <Bot className="h-5 w-5 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-base font-bold tracking-tight text-white">AGENT CEO</span>
-              <span className="hidden rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-200 sm:inline-block">
-                3-Agent AI
+              <span className="text-base font-bold tracking-tight text-slate-900">AGENT CEO</span>
+              <span className="hidden rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-indigo-700 sm:inline-block">
+                Executive AI
               </span>
             </div>
-            <p className="hidden text-[11px] text-slate-400 sm:block">
+            <p className="hidden text-[11px] text-slate-500 sm:block">
               Mastermind &middot; Workhorse &middot; Devil&apos;s Advocate
             </p>
           </div>
@@ -88,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         <nav
           aria-label="Primary navigation"
-          className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/80 p-1"
+          className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1"
         >
           {navItems.map((item) => {
             const active = currentPage === item.id;
@@ -101,12 +101,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 title={item.label}
                 disabled={item.disabled}
                 onClick={() => onNavigate(item.id)}
-                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition sm:px-3 sm:text-sm ${
+                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition sm:px-3 sm:text-sm ${
                   active
-                    ? 'bg-gradient-to-r from-violet-600 to-blue-600 text-white shadow-sm'
+                    ? 'bg-[#0f172a] text-white shadow-sm'
                     : item.disabled
-                    ? 'cursor-not-allowed text-slate-500'
-                    : 'text-slate-200 hover:bg-slate-800 hover:text-white'
+                    ? 'cursor-not-allowed text-slate-400'
+                    : 'text-slate-600 hover:bg-white hover:text-slate-900'
                 }`}
               >
                 {item.icon}
@@ -123,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-label="Switch saved event plan"
                 value={activePlan.plan_id}
                 onChange={(e) => onSelectSavedPlan(e.target.value)}
-                className="max-w-[140px] rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200 focus:border-violet-500 focus:outline-none sm:max-w-[170px]"
+                className="max-w-[140px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-indigo-600 focus:outline-none sm:max-w-[170px]"
               >
                 {savedPlans.map((p) => (
                   <option key={p.plan_id} value={p.plan_id}>
@@ -136,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 title="Delete current saved plan"
                 aria-label="Delete current saved plan"
                 onClick={() => onDeleteSavedPlan(activePlan.plan_id)}
-                className="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-300 hover:border-rose-500/50 hover:text-rose-300"
+                className="rounded-lg border border-slate-300 bg-white p-1.5 text-slate-500 hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -153,17 +153,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             }
             className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
               isDemo
-                ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
-                : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
+                ? 'border-amber-300 bg-amber-50 text-amber-800'
+                : 'border-emerald-300 bg-emerald-50 text-emerald-800'
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
                 healthState === 'offline'
-                  ? 'bg-rose-400'
+                  ? 'bg-rose-500'
                   : isDemo
-                  ? 'bg-amber-400'
-                  : 'bg-emerald-400 animate-pulse'
+                  ? 'bg-amber-500'
+                  : 'bg-emerald-500 animate-pulse'
               }`}
             />
             {isDemo ? 'DEMO MODE' : 'LIVE AI'}
