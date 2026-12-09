@@ -1,10 +1,12 @@
 import asyncio
 import json
+from pathlib import Path
 from typing import Dict
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
@@ -115,3 +117,18 @@ async def get_event_plan(plan_id: str) -> PlanResponse:
 @limiter.limit("60/minute")
 async def validate_plan(request: Request, payload: ValidatePlanRequest) -> DeterministicCheckResult:
     return run_deterministic_validation(payload.event_input, payload.plan)
+
+
+# Optional bundled frontend serving for single-container deployments (e.g. Cloud Run)
+STATIC_FRONTEND_DIR = Path(__file__).resolve().parent / "static_frontend"
+if STATIC_FRONTEND_DIR.is_dir():
+    assets_dir = STATIC_FRONTEND_DIR / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="static-assets")
+
+    @app.get("/{full_path:path}")
+    async def serve_spa(full_path: str):
+        candidate = (STATIC_FRONTEND_DIR / full_path).resolve()
+        if full_path and candidate.is_file() and STATIC_FRONTEND_DIR in candidate.parents:
+            return FileResponse(candidate)
+        return FileResponse(STATIC_FRONTEND_DIR / "index.html")

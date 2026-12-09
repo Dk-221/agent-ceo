@@ -4,6 +4,7 @@
 
 > **Three AI Agents. One Perfectly Planned Event.**
 > Built for **Prompt Wars × Syntax Squad Hackathon | Hack2Skill Submission**
+> **Live App:** https://agent-ceo-369386883110.asia-south1.run.app
 
 ---
 
@@ -216,7 +217,7 @@ backend/.venv/bin/python -m pytest backend/tests -v
 
 ### `backend/.env`
 - `GEMINI_API_KEY`: Google Gemini API key (never exposed to frontend). If blank, Auto mode uses Demo Mode safely.
-- `GEMINI_MODEL`: Default `gemini-2.5-flash`
+- `GEMINI_MODEL`: Default `gemini-3.5-flash-lite`
 - `GEMINI_TIMEOUT_SECONDS`: Default `45`
 - `FORCE_DEMO_MODE`: `false` (set `true` to force deterministic Demo Mode)
 - `ALLOWED_ORIGINS`: Comma-separated frontend origins (e.g., `http://localhost:5173,https://your-app.vercel.app`)
@@ -226,14 +227,14 @@ backend/.venv/bin/python -m pytest backend/tests -v
 
 ---
 
-## 9. Deployment (Render + Vercel)
+## 9. Deployment (Google Cloud Run / Render + Vercel)
 
-1. **Backend on Render**:
-   - Connect your GitHub repository to Render using `render.yaml` (or create a Web Service with Root Directory `backend`, Build Command `pip install -r requirements.txt`, Start Command `uvicorn main:app --host 0.0.0.0 --port $PORT`, Health Check `/health`).
-   - Add `GEMINI_API_KEY` and `ALLOWED_ORIGINS` (`https://<your-vercel-domain>.vercel.app`) in Render Environment Variables.
-2. **Frontend on Vercel**:
-   - Import the GitHub repository in Vercel with Root Directory `frontend` (Framework: Vite).
-   - Set `VITE_API_BASE_URL` to your deployed Render URL (e.g., `https://agent-ceo-backend.onrender.com`).
+1. **Single-Container Deployment on Google Cloud Run (Recommended — Currently Live)**:
+   - Uses the root [`Dockerfile`](./Dockerfile) (Node 20 builds `frontend/dist` + Python 3.11 FastAPI serves `/api/*`, `/health`, and the React SPA on port `8080`).
+   - Deploy with `gcloud run deploy agent-ceo --source . --region asia-south1 --allow-unauthenticated --port 8080`.
+2. **Split Deployment (Render + Vercel)**:
+   - **Backend on Render**: Connect GitHub using [`render.yaml`](./render.yaml) (Root Directory `backend`, Start Command `uvicorn main:app --host 0.0.0.0 --port $PORT`, Health Check `/health`), and set `GEMINI_API_KEY` + `ALLOWED_ORIGINS`.
+   - **Frontend on Vercel**: Import GitHub with Root Directory `frontend` ([`frontend/vercel.json`](./frontend/vercel.json)), and set `VITE_API_BASE_URL` to your backend URL.
 
 ---
 

@@ -23,6 +23,6 @@ If Devil's Advocate spots a budget overrun, schedule conflict, or missing task, 
 - **AI:** Google Gemini API (`google-genai` SDK) with structured JSON schemas + Deterministic Validators + clearly labelled Demo Mode
 
 🔗 **GitHub Repository:** https://github.com/Dk-221/agent-ceo
-🌐 **Live Demo:** `<INSERT_LIVE_VERCEL_URL>`
+🌐 **Live Demo:** https://agent-ceo-369386883110.asia-south1.run.app
 
 #PromptWars #SyntaxSquad #VibeCoding #BuildWithAI #Hack2skill #AgenticAI #MultiAgentSystems #GoogleGemini #FastAPI #ReactJS
